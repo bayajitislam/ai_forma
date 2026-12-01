@@ -16,7 +16,7 @@ import 'package:ai_forma/features/dashboard/view/widgets/ai_daily_brief_card.dar
 import 'package:ai_forma/features/dashboard/view/widgets/weekly_scan_card.dart';
 import 'package:ai_forma/features/dashboard/view/widgets/weight_entry_bottom_sheet.dart';
 import 'package:ai_forma/features/insights/view/pages/insights_view.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';

@@ -6,7 +6,7 @@ import 'package:ai_forma/features/auth/constants/auth_strings.dart';
 import 'package:ai_forma/features/auth/view/widgets/auth_circle_icon.dart';
 import 'package:ai_forma/features/auth/view/widgets/auth_header.dart';
 import 'package:ai_forma/routes/routes_name.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class ResetPasswordSuccessView extends StatelessWidget {

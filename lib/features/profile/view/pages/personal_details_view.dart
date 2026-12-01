@@ -5,7 +5,7 @@ import 'package:ai_forma/features/auth/controllers/user_controller.dart';
 import 'package:ai_forma/features/profile/constants/profile_strings.dart';
 import 'package:ai_forma/features/profile/view/widgets/profile_detail_item_row.dart';
 import 'package:ai_forma/routes/routes_name.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class PersonalDetailsView extends StatelessWidget {

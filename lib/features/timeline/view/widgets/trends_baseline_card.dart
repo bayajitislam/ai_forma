@@ -1,6 +1,6 @@
 import 'package:ai_forma/core/theme/app_colors.dart';
 import 'package:ai_forma/features/timeline/constants/timeline_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 
 class TrendsBaselineCard extends StatelessWidget {
   const TrendsBaselineCard({super.key});

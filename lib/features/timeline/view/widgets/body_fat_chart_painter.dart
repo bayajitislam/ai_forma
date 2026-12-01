@@ -1,6 +1,6 @@
 import 'package:ai_forma/core/theme/app_colors.dart';
 import 'package:ai_forma/features/timeline/models/timeline_overview_model.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
 class BodyFatChartPainter extends CustomPainter {

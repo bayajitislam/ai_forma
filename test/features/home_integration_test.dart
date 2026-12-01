@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ai_forma/features/dashboard/models/home_response_model.dart';
 import 'package:ai_forma/features/dashboard/view/widgets/dashboard_header.dart';

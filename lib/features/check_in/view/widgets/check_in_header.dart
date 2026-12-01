@@ -3,7 +3,7 @@ import 'package:ai_forma/core/widgets/app_brand_text.dart';
 import 'package:ai_forma/features/auth/controllers/user_controller.dart';
 import 'package:ai_forma/features/check_in/constants/check_in_strings.dart';
 import 'package:ai_forma/routes/routes_name.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:ai_forma/core/icons/app_icons.dart';
 import 'package:ai_forma/core/theme/app_colors.dart';
 import 'package:ai_forma/core/widgets/app_icon.dart';

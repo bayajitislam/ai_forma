@@ -3,7 +3,7 @@ import 'package:ai_forma/core/theme/app_fonts.dart';
 import 'package:ai_forma/core/theme/app_text_styles.dart';
 import 'package:ai_forma/features/dashboard/constants/dashboard_strings.dart';
 import 'package:ai_forma/features/dashboard/models/home_response_model.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 
 class TodaysPriorityCard extends StatelessWidget {
   const TodaysPriorityCard({

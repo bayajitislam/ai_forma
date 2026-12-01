@@ -1,6 +1,6 @@
 import 'package:ai_forma/core/icons/app_icons.dart';
 import 'package:ai_forma/core/widgets/app_icon.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -3,7 +3,7 @@ import 'package:ai_forma/core/theme/app_colors.dart';
 import 'package:ai_forma/features/dashboard/controllers/home_controller.dart';
 import 'package:ai_forma/routes/routes_name.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:flutter_devlog/flutter_devlog.dart';
 import 'package:get/get.dart';
 

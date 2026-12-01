@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ai_forma/core/constants/app_strings.dart';
 import 'package:ai_forma/features/onboarding_assessment/constants/assessment_strings.dart';

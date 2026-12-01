@@ -10,7 +10,7 @@ import 'package:ai_forma/features/auth/constants/auth_strings.dart';
 import 'package:ai_forma/features/auth/controllers/forgot_password_controller.dart';
 import 'package:ai_forma/features/auth/view/widgets/auth_header.dart';
 import 'package:ai_forma/features/auth/view/widgets/auth_message_banner.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class CreateNewPasswordView extends GetView<ForgotPasswordController> {

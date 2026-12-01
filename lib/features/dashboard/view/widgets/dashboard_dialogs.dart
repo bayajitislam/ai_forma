@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:ai_forma/core/common/app_dialog.dart';
 import 'package:ai_forma/features/dashboard/constants/dashboard_strings.dart';
 import 'package:ai_forma/features/profile/view/pages/subscription_view.dart';

@@ -2,7 +2,7 @@ import 'package:ai_forma/core/theme/app_colors.dart';
 import 'package:ai_forma/features/profile/constants/profile_strings.dart';
 import 'package:ai_forma/features/profile/view/widgets/chat_bubble_widget.dart';
 import 'package:ai_forma/features/profile/view/widgets/chat_message_composer.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class CommunityChatView extends StatefulWidget {

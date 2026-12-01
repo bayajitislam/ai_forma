@@ -6,7 +6,7 @@ import 'package:ai_forma/features/timeline/models/timeline_trends_model.dart';
 import 'package:ai_forma/features/timeline/view/widgets/body_fat_chart_painter.dart';
 import 'package:ai_forma/features/timeline/view/widgets/trends_baseline_card.dart';
 import 'package:ai_forma/features/timeline/view/widgets/trends_summary_card.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class TrendsTabView extends StatelessWidget {

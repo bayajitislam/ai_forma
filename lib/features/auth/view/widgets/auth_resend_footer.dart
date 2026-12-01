@@ -1,6 +1,6 @@
 import 'package:ai_forma/features/auth/constants/auth_strings.dart';
 import 'package:ai_forma/features/auth/view/widgets/auth_footer_link.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 
 /// Reusable footer widget for code resend flows with countdown timer and loading states.
 class AuthResendFooter extends StatelessWidget {

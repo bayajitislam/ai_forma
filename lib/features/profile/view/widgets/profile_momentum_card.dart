@@ -2,7 +2,7 @@ import 'package:ai_forma/core/theme/app_colors.dart';
 import 'package:ai_forma/features/dashboard/controllers/home_controller.dart';
 import 'package:ai_forma/features/dashboard/models/home_response_model.dart';
 import 'package:ai_forma/features/profile/constants/profile_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class ProfileMomentumCard extends StatelessWidget {

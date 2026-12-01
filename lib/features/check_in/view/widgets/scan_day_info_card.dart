@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:ai_forma/core/theme/app_colors.dart';
 import 'package:ai_forma/core/theme/app_fonts.dart';
 import 'package:ai_forma/features/check_in/constants/check_in_strings.dart';

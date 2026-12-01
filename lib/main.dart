@@ -13,7 +13,7 @@ import 'package:ai_forma/routes/routes_name.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:flutter_devlog/flutter_devlog.dart';
 import 'package:get/get.dart';
 

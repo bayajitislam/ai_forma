@@ -1,7 +1,7 @@
 import 'package:ai_forma/core/widgets/app_cached_image.dart';
 import 'package:ai_forma/features/dashboard/models/home_response_model.dart';
 import 'package:ai_forma/features/timeline/view/pages/scan_detail_view.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ai_forma/core/constants/app_images.dart';

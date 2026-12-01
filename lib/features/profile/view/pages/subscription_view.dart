@@ -5,7 +5,7 @@ import 'package:ai_forma/features/profile/constants/profile_strings.dart';
 import 'package:ai_forma/features/profile/view/widgets/subscription_plan_card.dart';
 import 'package:ai_forma/features/profile/view/widgets/subscription_tester_banner.dart';
 import 'package:ai_forma/features/profile/view/widgets/subscription_tester_dialog.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class SubscriptionView extends StatefulWidget {

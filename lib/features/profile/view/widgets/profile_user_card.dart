@@ -3,7 +3,7 @@ import 'package:ai_forma/core/widgets/app_cached_image.dart';
 import 'package:ai_forma/features/auth/controllers/user_controller.dart';
 import 'package:ai_forma/features/profile/constants/profile_strings.dart';
 import 'package:ai_forma/routes/routes_name.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class ProfileUserCard extends StatelessWidget {

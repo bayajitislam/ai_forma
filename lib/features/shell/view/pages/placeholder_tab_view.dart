@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:ai_forma/core/theme/app_text_styles.dart';
 import 'package:ai_forma/features/shell/constants/shell_strings.dart';
 

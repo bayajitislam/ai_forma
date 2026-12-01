@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:ai_forma/core/widgets/app_snackbar.dart';
 import 'package:ai_forma/features/profile/constants/profile_strings.dart';
 import 'package:ai_forma/features/profile/repositories/bug_report_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 

@@ -4,7 +4,7 @@ import 'package:ai_forma/features/auth/controllers/user_controller.dart';
 import 'package:ai_forma/features/auth/models/login_model.dart';
 import 'package:ai_forma/features/auth/repositories/login_repository.dart';
 import 'package:ai_forma/routes/routes_name.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class LoginController extends GetxController {

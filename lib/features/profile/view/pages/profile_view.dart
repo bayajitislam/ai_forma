@@ -8,7 +8,7 @@ import 'package:ai_forma/features/profile/view/widgets/profile_notification_tile
 import 'package:ai_forma/features/profile/view/widgets/profile_option_tile.dart';
 import 'package:ai_forma/features/profile/view/widgets/profile_user_card.dart';
 import 'package:ai_forma/routes/routes_name.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class ProfileView extends StatelessWidget {

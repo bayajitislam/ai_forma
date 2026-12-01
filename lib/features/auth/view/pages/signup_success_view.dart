@@ -7,7 +7,7 @@ import 'package:ai_forma/features/auth/view/widgets/auth_brand_title.dart';
 import 'package:ai_forma/features/auth/view/widgets/auth_circle_icon.dart';
 import 'package:ai_forma/features/auth/view/widgets/auth_flow_header.dart';
 import 'package:ai_forma/routes/routes_name.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class SignupSuccessView extends StatelessWidget {

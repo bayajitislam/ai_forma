@@ -2,7 +2,7 @@ import 'package:ai_forma/core/theme/app_colors.dart';
 import 'package:ai_forma/core/widgets/primary_button.dart';
 import 'package:ai_forma/features/onboarding_assessment/view/widgets/measurement_wheel_picker.dart';
 import 'package:ai_forma/features/profile/constants/profile_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class HeightSelectionSheet extends StatefulWidget {

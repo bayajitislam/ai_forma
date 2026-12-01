@@ -1,7 +1,7 @@
 import 'package:ai_forma/core/theme/app_text_styles.dart';
 import 'package:ai_forma/core/widgets/app_brand_text.dart';
 import 'package:ai_forma/features/auth/constants/auth_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 
 class AuthBrandTitle extends StatelessWidget {
   const AuthBrandTitle({

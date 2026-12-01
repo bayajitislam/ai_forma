@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:ai_forma/core/theme/app_colors.dart';
 import 'package:ai_forma/core/widgets/app_cached_image.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 
 class EditProfileAvatar extends StatelessWidget {
   final File? pickedImage;

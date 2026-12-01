@@ -1,7 +1,7 @@
 import 'package:ai_forma/core/icons/app_icons.dart';
 import 'package:ai_forma/core/theme/app_colors.dart';
 import 'package:ai_forma/core/widgets/app_icon.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 
 /// Reusable circular badge icon used in auth verification, email confirmation, and success screens.
 class AuthCircleIcon extends StatelessWidget {

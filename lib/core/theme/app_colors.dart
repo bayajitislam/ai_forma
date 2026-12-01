@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 
 abstract final class AppColors {
   static const Color primary = Color(0xFF1B5E5E);

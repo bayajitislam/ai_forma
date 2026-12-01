@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:remixicon/remixicon.dart';
 
 abstract final class AppIcons {

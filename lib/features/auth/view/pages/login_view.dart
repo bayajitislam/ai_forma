@@ -10,7 +10,7 @@ import 'package:ai_forma/features/auth/view/widgets/auth_footer_link.dart';
 import 'package:ai_forma/features/auth/view/widgets/auth_header.dart';
 import 'package:ai_forma/features/auth/view/widgets/auth_message_banner.dart';
 import 'package:ai_forma/routes/routes_name.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class LoginView extends GetView<LoginController> {

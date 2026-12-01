@@ -11,7 +11,7 @@ import 'package:ai_forma/features/check_in/models/scan_validation_model.dart';
 import 'package:ai_forma/features/check_in/repositories/check_in_repository.dart';
 import 'package:ai_forma/features/check_in/view/widgets/schedule_feedback_bottom_sheet.dart';
 import 'package:camera/camera.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_devlog/flutter_devlog.dart';
 import 'package:get/get.dart';

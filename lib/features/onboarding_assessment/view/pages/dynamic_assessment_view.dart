@@ -15,7 +15,7 @@ import 'package:ai_forma/features/onboarding_assessment/view/widgets/assessment_
 import 'package:ai_forma/features/onboarding_assessment/view/widgets/assessment_radio_tile.dart';
 import 'package:ai_forma/features/onboarding_assessment/view/widgets/assessment_unit_toggle.dart';
 import 'package:ai_forma/features/onboarding_assessment/view/widgets/measurement_wheel_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class DynamicAssessmentView extends GetView<AssessmentController> {

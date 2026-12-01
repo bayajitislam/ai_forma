@@ -2,7 +2,7 @@ import 'package:ai_forma/core/theme/app_colors.dart';
 import 'package:ai_forma/core/widgets/app_network_error_widget.dart';
 import 'package:ai_forma/features/splash/controllers/splash_controller.dart';
 import 'package:ai_forma/features/splash/view/widgets/splash_content.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class SplashView extends StatelessWidget {

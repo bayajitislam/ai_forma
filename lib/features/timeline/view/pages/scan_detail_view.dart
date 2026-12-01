@@ -9,7 +9,7 @@ import 'package:ai_forma/features/timeline/controllers/timeline_controller.dart'
 import 'package:ai_forma/features/timeline/models/timeline_scan_detail_model.dart';
 import 'package:ai_forma/features/timeline/view/widgets/scan_detail_arrow_button.dart';
 import 'package:ai_forma/features/timeline/view/widgets/scan_detail_metric_card.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class ScanDetailView extends StatefulWidget {

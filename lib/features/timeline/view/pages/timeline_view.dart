@@ -6,7 +6,7 @@ import 'package:ai_forma/features/timeline/view/widgets/scan_history_tab_view.da
 import 'package:ai_forma/features/timeline/view/widgets/timeline_overview_skeleton.dart';
 import 'package:ai_forma/features/timeline/view/widgets/timeline_tab_bar.dart';
 import 'package:ai_forma/features/timeline/view/widgets/trends_tab_view.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class TimelineView extends StatelessWidget {

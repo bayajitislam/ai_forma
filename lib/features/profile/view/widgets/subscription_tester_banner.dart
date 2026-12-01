@@ -1,6 +1,6 @@
 import 'package:ai_forma/core/theme/app_colors.dart';
 import 'package:ai_forma/features/profile/constants/profile_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 
 class SubscriptionTesterBanner extends StatelessWidget {
   final bool isPremium;

@@ -4,7 +4,7 @@ import 'package:ai_forma/features/profile/constants/profile_strings.dart';
 import 'package:ai_forma/features/profile/controllers/profile_controller.dart';
 import 'package:ai_forma/features/profile/view/widgets/profile_option_tile.dart';
 import 'package:ai_forma/routes/routes_name.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class HelpSupportView extends StatelessWidget {

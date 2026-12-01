@@ -12,7 +12,7 @@ import 'package:ai_forma/features/auth/view/widgets/auth_flow_header.dart';
 import 'package:ai_forma/features/auth/view/widgets/auth_message_banner.dart';
 import 'package:ai_forma/features/auth/view/widgets/auth_resend_footer.dart';
 import 'package:ai_forma/features/auth/view/widgets/verification_code_input.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class VerifyEmailView extends GetView<VerifyEmailController> {

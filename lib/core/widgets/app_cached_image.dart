@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:ai_forma/core/constants/api_endpoint.dart';
 import 'package:ai_forma/core/constants/app_images.dart';
 import 'package:ai_forma/core/services/app_image_cache_manager.dart';

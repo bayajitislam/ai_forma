@@ -10,7 +10,7 @@ import 'package:ai_forma/features/profile/view/widgets/gender_selection_sheet.da
 import 'package:ai_forma/features/profile/view/widgets/height_selection_sheet.dart';
 import 'package:ai_forma/features/profile/view/widgets/profile_text_form_field.dart';
 import 'package:ai_forma/features/profile/view/widgets/weight_selection_sheet.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';

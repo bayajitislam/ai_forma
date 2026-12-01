@@ -11,7 +11,7 @@ import 'package:ai_forma/features/profile/view/pages/report_bug_view.dart';
 import 'package:ai_forma/features/shell/controllers/app_shell_controller.dart';
 import 'package:ai_forma/features/shell/view/widgets/app_shell_header.dart';
 import 'package:ai_forma/features/timeline/view/pages/timeline_view.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 import 'package:remixicon/remixicon.dart';
 

@@ -6,7 +6,7 @@ import 'package:ai_forma/features/profile/controllers/bug_report_controller.dart
 import 'package:ai_forma/features/profile/repositories/bug_report_repository.dart';
 import 'package:ai_forma/features/profile/view/widgets/bug_report_screenshot_picker.dart';
 import 'package:ai_forma/features/profile/view/widgets/profile_text_form_field.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class ReportBugView extends StatelessWidget {

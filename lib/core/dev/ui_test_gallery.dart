@@ -40,7 +40,7 @@ import 'package:ai_forma/features/profile/view/pages/personal_details_view.dart'
 import 'package:ai_forma/features/profile/view/pages/report_bug_view.dart';
 import 'package:ai_forma/features/shell/view/pages/app_shell_view.dart';
 import 'package:ai_forma/features/splash/view/pages/splash_view.dart';
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 
 class UiTestGalleryView extends StatelessWidget {

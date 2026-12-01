@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 import 'package:get/get.dart';
 import 'package:ai_forma/core/models/weight_record.dart';
 import 'package:ai_forma/core/theme/app_colors.dart';

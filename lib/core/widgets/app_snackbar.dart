@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:ai_forma/core/material.dart';
 
 enum AppSnackbarType { success, error, warning, info }
 
