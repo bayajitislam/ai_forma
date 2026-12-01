@@ -109,6 +109,15 @@ class AiFormaApp extends StatelessWidget {
       initialBinding: InitialBinding(),
       initialRoute: RoutesName.splash,
       getPages: AppRoutes.pages,
+      // Root Scaffold that hosts every snackbar. ScaffoldMessenger only
+      // renders snackbars on its outermost Scaffold, so they now sit at the
+      // very bottom of the screen (over the shell's bottom nav bar and above
+      // bottom sheets) instead of above each page's bottomNavigationBar.
+      builder: (context, child) => Scaffold(
+        backgroundColor: Colors.transparent,
+        resizeToAvoidBottomInset: false,
+        body: child ?? const SizedBox.shrink(),
+      ),
     );
   }
 }
