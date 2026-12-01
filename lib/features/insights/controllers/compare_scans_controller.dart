@@ -87,7 +87,7 @@ class CompareScansController extends GetxController {
         nowId: nowId,
       );
 
-      return result.fold(
+      return await result.fold(
         (failure) {
           compareError(failure.message);
           return false;

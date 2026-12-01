@@ -59,7 +59,7 @@ class HomeController extends GetxController {
         alreadyAnswered: isAlreadyAnswered,
       );
 
-      return result.fold(
+      return await result.fold(
         (failure) {
           return (success: false, message: failure.message);
         },
@@ -87,7 +87,7 @@ class HomeController extends GetxController {
         cycleId: cycleId,
       );
 
-      return result.fold(
+      return await result.fold(
         (failure) {
           return (success: false, message: failure.message);
         },
