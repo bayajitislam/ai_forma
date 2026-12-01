@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ai_forma/core/constants/app_images.dart';
 import 'package:ai_forma/core/theme/app_colors.dart';
 import 'package:ai_forma/core/theme/app_fonts.dart';
 import 'package:ai_forma/core/widgets/app_icon.dart';
@@ -116,7 +117,10 @@ class _AlignmentGuidePainter extends CustomPainter {
 }
 
 class CameraViewfinderOverlay extends StatelessWidget {
-  const CameraViewfinderOverlay({super.key});
+  const CameraViewfinderOverlay({super.key, this.isSideView = false});
+
+  /// Side shows a profile outline; front and back share the same outline.
+  final bool isSideView;
 
   @override
   Widget build(BuildContext context) {
@@ -135,13 +139,22 @@ class CameraViewfinderOverlay extends StatelessWidget {
           ),
         ),
 
-        // Vertical Dashed Alignment Guide Line on bottom-right (matching reference design)
-        Positioned(
-          right: 32,
-          bottom: 36,
-          height: 180,
-          width: 28,
-          child: CustomPaint(painter: _AlignmentGuidePainter()),
+        // Body outline guide traced from the 3D model reference images: stand
+        // inside the outline, head and feet at its top and bottom, so every
+        // week's photo is framed the same way and comparisons line up.
+        Positioned.fill(
+          child: Center(
+            child: FractionallySizedBox(
+              heightFactor: 0.88,
+              child: Image.asset(
+                isSideView
+                    ? AppImages.bodyOutlineSide
+                    : AppImages.bodyOutlineFront,
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.medium,
+              ),
+            ),
+          ),
         ),
       ],
     );

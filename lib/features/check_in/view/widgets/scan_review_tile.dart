@@ -1,4 +1,7 @@
 import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:ai_forma/core/theme/app_colors.dart';
 import 'package:ai_forma/core/widgets/app_loader.dart';
@@ -32,10 +35,7 @@ class ScanReviewTile extends StatelessWidget {
 
     Widget imageContent;
     if (file != null) {
-      imageContent = ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: Image.file(file!, fit: BoxFit.contain),
-      );
+      imageContent = _UploadedImageThumb(file: file!, label: label);
     } else if (imagePath != null && imagePath!.isNotEmpty) {
       imageContent = ClipRRect(
         borderRadius: BorderRadius.circular(8),
@@ -64,8 +64,8 @@ class ScanReviewTile extends StatelessWidget {
           Row(
             children: [
               Container(
-                width: 48,
-                height: 48,
+                width: 56,
+                height: 76,
                 decoration: BoxDecoration(
                   color: AppColors.transparent,
                   borderRadius: BorderRadius.circular(8),
@@ -97,10 +97,7 @@ class ScanReviewTile extends StatelessWidget {
                 ),
               ),
               if (isValidating)
-                const AppLoader(
-                  color: AppColors.brandTeal,
-                  size: 20,
-                )
+                const AppLoader(color: AppColors.brandTeal, size: 20)
               else if (isValid)
                 const Icon(
                   Icons.check_circle_rounded,
@@ -153,6 +150,153 @@ class ScanReviewTile extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Thumbnail of the exact bytes that are uploaded for validation.
+///
+/// Reads the file fresh instead of using [Image.file], whose cache is keyed by
+/// path: Android's picker reuses names like `scaled_60.jpg`, which could show
+/// an older image than the one actually sent. Tap to view it full screen.
+class _UploadedImageThumb extends StatefulWidget {
+  const _UploadedImageThumb({required this.file, required this.label});
+
+  final File file;
+  final String label;
+
+  @override
+  State<_UploadedImageThumb> createState() => _UploadedImageThumbState();
+}
+
+class _UploadedImageThumbState extends State<_UploadedImageThumb> {
+  late Future<Uint8List> _bytes;
+
+  @override
+  void initState() {
+    super.initState();
+    _bytes = widget.file.readAsBytes();
+  }
+
+  @override
+  void didUpdateWidget(covariant _UploadedImageThumb oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // A retake sets a new File, so re-read the bytes.
+    if (!identical(oldWidget.file, widget.file)) {
+      _bytes = widget.file.readAsBytes();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Uint8List>(
+      future: _bytes,
+      builder: (context, snapshot) {
+        final bytes = snapshot.data;
+        if (bytes == null) {
+          return const Center(
+            child: AppLoader(color: AppColors.brandTeal, size: 16),
+          );
+        }
+        return GestureDetector(
+          onTap: () => _UploadedImageViewer.show(context, widget.label, bytes),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                ColoredBox(
+                  color: Colors.black,
+                  child: Image.memory(
+                    bytes,
+                    fit: BoxFit.contain,
+                    gaplessPlayback: true,
+                  ),
+                ),
+                Positioned(
+                  right: 2,
+                  bottom: 2,
+                  child: Container(
+                    padding: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.55),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: const Icon(
+                      Icons.zoom_in_rounded,
+                      size: 14,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Full-screen, zoomable view of the uploaded bytes with their pixel size
+/// and file size.
+class _UploadedImageViewer extends StatelessWidget {
+  const _UploadedImageViewer({required this.label, required this.bytes});
+
+  final String label;
+  final Uint8List bytes;
+
+  static Future<void> show(
+    BuildContext context,
+    String label,
+    Uint8List bytes,
+  ) {
+    return Navigator.of(context, rootNavigator: true).push(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => _UploadedImageViewer(label: label, bytes: bytes),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final sizeKb = (bytes.lengthInBytes / 1024).toStringAsFixed(0);
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        title: Text(label),
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: InteractiveViewer(
+                maxScale: 5,
+                child: Center(child: Image.memory(bytes, fit: BoxFit.contain)),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: FutureBuilder<ui.Image>(
+                future: decodeImageFromList(bytes),
+                builder: (context, snapshot) {
+                  final img = snapshot.data;
+                  final dims = img == null
+                      ? ''
+                      : '${img.width}x${img.height} px · ';
+                  return Text(
+                    'Image sent for validation · $dims$sizeKb KB',
+                    style: const TextStyle(color: Colors.white70, fontSize: 12),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

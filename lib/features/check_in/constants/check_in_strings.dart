@@ -63,6 +63,7 @@ abstract final class CheckInStrings {
       'Face away from the camera. Stand tall with your arms relaxed by your sides.';
   static const String retake = 'Retake';
   static const String guide = 'Guide';
+  static const String bodyOutline = 'Outline';
   static const String tips = 'Tips';
   static const String startingCamera = 'Starting camera...';
   static const String gallery = 'Gallery';

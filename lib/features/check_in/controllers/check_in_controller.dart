@@ -111,6 +111,10 @@ class CheckInController extends GetxController {
   final RxBool isCapturing = false.obs;
   final RxBool isProcessingGalleryImage = false.obs;
 
+  /// Body outline guide on the live camera. On by default; the user's choice
+  /// is kept for the rest of the app session.
+  final RxBool showBodyGuide = true.obs;
+
   // Scan Angle State: 'Front', 'Side', 'Back'
   final RxString currentAngle = CheckInStrings.angleFront.obs;
 
@@ -450,6 +454,24 @@ class CheckInController extends GetxController {
       );
       if (picked != null) {
         final file = File(picked.path);
+
+        // Android's picker keeps the raw sensor pixels plus an EXIF
+        // orientation tag. The app honours the tag, but the validation
+        // server reads raw pixels, so the photo arrived rotated 90° and
+        // front shots were judged as "side". Bake the orientation into the
+        // pixels so every upload is a plain upright JPEG.
+        final rawBytes = await picked.readAsBytes();
+        final processedBytes = await Isolate.run(
+          () => processCapturedImageBytes(
+            rawBytes: rawBytes,
+            isFrontCamera: false,
+            quality: 90,
+          ),
+        );
+        if (processedBytes != null) {
+          await file.writeAsBytes(processedBytes, flush: true);
+        }
+
         if (currentAngle.value == CheckInStrings.angleFront) {
           frontImage.value = file;
         } else if (currentAngle.value == CheckInStrings.angleSide) {

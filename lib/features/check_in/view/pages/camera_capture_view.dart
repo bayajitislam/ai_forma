@@ -327,11 +327,14 @@ class _CameraCaptureViewState extends State<CameraCaptureView>
 
                       // Viewfinder overlay frame (only in live camera mode)
                       Obx(() {
-                        if (_previewFile.value != null) {
+                        if (_previewFile.value != null ||
+                            !controller.showBodyGuide.value) {
                           return const SizedBox.shrink();
                         }
-                        return const IgnorePointer(
-                          child: CameraViewfinderOverlay(),
+                        return IgnorePointer(
+                          child: CameraViewfinderOverlay(
+                            isSideView: _activeAngle == ScanAngle.side,
+                          ),
                         );
                       }),
 
@@ -356,6 +359,62 @@ class _CameraCaptureViewState extends State<CameraCaptureView>
                                   ),
                                 ),
                               ],
+                            ),
+                          ),
+                        );
+                      }),
+
+                      // Body guide on/off toggle (Bottom-Right overlay on camera view)
+                      Obx(() {
+                        if (_previewFile.value != null ||
+                            controller.isProcessingGalleryImage.value) {
+                          return const SizedBox.shrink();
+                        }
+                        final isOn = controller.showBodyGuide.value;
+                        return Positioned(
+                          right: 14,
+                          bottom: 14,
+                          child: GestureDetector(
+                            onTap: controller.showBodyGuide.toggle,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isOn
+                                    ? AppColors.brandTeal.withValues(
+                                        alpha: 0.85,
+                                      )
+                                    : Colors.black.withValues(alpha: 0.6),
+                                borderRadius: BorderRadius.circular(24),
+                                border: Border.all(
+                                  color: Colors.white.withValues(alpha: 0.35),
+                                  width: 1.2,
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    isOn
+                                        ? Icons.accessibility_new_rounded
+                                        : Icons.person_off_outlined,
+                                    color: Colors.white,
+                                    size: 18,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  const Text(
+                                    CheckInStrings.bodyOutline,
+                                    style: TextStyle(
+                                      fontFamily: AppFonts.family,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         );
@@ -504,7 +563,8 @@ class _CameraCaptureViewState extends State<CameraCaptureView>
                     ),
                     Obx(
                       () => CameraShutterButton(
-                        onTap: controller.isCapturing.value ||
+                        onTap:
+                            controller.isCapturing.value ||
                                 controller.isProcessingGalleryImage.value
                             ? null
                             : () => _onTakeSnap(controller),

@@ -58,6 +58,54 @@ void main() {
       expect(processed, isNull);
     });
 
+    // Phones store landscape sensor pixels plus EXIF Orientation=6 ("rotate
+    // 90° CW to display"). The validation server ignores EXIF, so uploads
+    // must have the rotation baked into the pixels with no tag left behind.
+    // Both camera capture and gallery pick go through this function.
+    Uint8List sidewaysPhoneJpeg() {
+      final raw = img.Image(width: 160, height: 120); // landscape sensor pixels
+      img.fill(raw, color: img.ColorRgb8(0, 0, 255));
+      img.fillRect(raw, x1: 0, y1: 0, x2: 40, y2: 30,
+          color: img.ColorRgb8(255, 0, 0)); // marker at raw top-left
+      raw.exif.imageIfd.orientation = 6;
+      return Uint8List.fromList(img.encodeJpg(raw));
+    }
+
+    bool isRed(img.Image image, int x, int y) {
+      final p = image.getPixel(x, y);
+      return p.r > 200 && p.g < 60 && p.b < 60;
+    }
+
+    test('EXIF-rotated photo is uploaded upright with no orientation tag', () {
+      final processed = processCapturedImageBytes(
+        rawBytes: sidewaysPhoneJpeg(),
+        isFrontCamera: false,
+      )!;
+
+      expect(img.decodeJpgExif(processed)?.imageIfd.orientation, isNull);
+      final out = img.decodeImage(processed)!;
+      expect(out.width, 120); // portrait pixels, what the server sees
+      expect(out.height, 160);
+      // Rotating 90° CW moves the raw top-left marker to the top-right.
+      expect(isRed(out, 110, 5), isTrue);
+      expect(isRed(out, 5, 5), isFalse);
+    });
+
+    test('front camera photo is un-mirrored after the rotation is baked', () {
+      final processed = processCapturedImageBytes(
+        rawBytes: sidewaysPhoneJpeg(),
+        isFrontCamera: true,
+      )!;
+
+      expect(img.decodeJpgExif(processed)?.imageIfd.orientation, isNull);
+      final out = img.decodeImage(processed)!;
+      expect(out.width, 120);
+      expect(out.height, 160);
+      // Horizontal flip moves the marker back to the top-left.
+      expect(isRed(out, 5, 5), isTrue);
+      expect(isRed(out, 110, 5), isFalse);
+    });
+
     test('ScanValidationResponseModel correctly exposes failed check reasons', () {
       final model = ScanValidationResponseModel.fromJson({
         'status': 'success',
