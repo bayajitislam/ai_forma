@@ -118,10 +118,12 @@ class _AnswerDailyBriefBottomSheetState
     try {
       await widget.onSavedOption(questionKey, _selectedOptionValue!);
     } finally {
+      // Close the sheet with its own context. The caller's context (the
+      // daily brief card) is often unmounted by then because the home
+      // refresh rebuilds the dashboard, which left the sheet open and hid
+      // the snackbar behind it.
       if (mounted) {
-        setState(() {
-          _isSubmitting = false;
-        });
+        Navigator.of(context).pop();
       }
     }
   }

@@ -164,9 +164,6 @@ class DashboardView extends StatelessWidget {
                 weightKg: weight,
                 alreadyAnswered: homeData.dailyBrief?.alreadyAnswered ?? false,
               );
-              if (context.mounted) {
-                Navigator.of(context).pop();
-              }
               if (result.success) {
                 AppSnackbar.showSuccess(
                   DashboardStrings.responseSavedSuccess,

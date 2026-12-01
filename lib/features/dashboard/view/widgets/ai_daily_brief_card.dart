@@ -94,10 +94,6 @@ class AIDailyBriefCard extends StatelessWidget {
           alreadyAnswered: dailyBriefData?.alreadyAnswered ?? false,
         );
 
-        if (context.mounted) {
-          Navigator.of(context).pop();
-        }
-
         if (result.success) {
           AppSnackbar.showSuccess(
             result.message,
