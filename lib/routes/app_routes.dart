@@ -48,6 +48,7 @@ import 'package:ai_forma/features/profile/view/pages/personal_details_view.dart'
 import 'package:ai_forma/features/profile/view/pages/physique_targets_view.dart';
 import 'package:ai_forma/features/profile/view/pages/profile_view.dart';
 import 'package:ai_forma/features/profile/view/pages/report_bug_view.dart';
+import 'package:ai_forma/features/profile/bindings/subscription_binding.dart';
 import 'package:ai_forma/features/profile/view/pages/subscription_view.dart';
 import 'package:ai_forma/routes/routes_name.dart';
 import 'package:get/get.dart';
@@ -254,6 +255,7 @@ class AppRoutes {
     GetPage(
       name: RoutesName.subscription,
       page: () => const SubscriptionView(),
+      binding: SubscriptionBinding(),
       middlewares: [AuthMiddleware()],
     ),
     GetPage(

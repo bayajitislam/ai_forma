@@ -1,7 +1,11 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:ai_forma/core/bindings/initial_binding.dart';
 import 'package:ai_forma/core/constants/app_strings.dart';
+import 'package:ai_forma/core/services/billing/billing_config.dart';
+import 'package:ai_forma/core/services/billing/billing_gateway.dart';
+import 'package:ai_forma/core/services/billing/revenuecat_billing_gateway.dart';
 import 'package:ai_forma/core/services/push_notification_service.dart';
 import 'package:ai_forma/core/storage/auth_storage.dart';
 import 'package:ai_forma/core/theme/app_theme.dart';
@@ -17,6 +21,29 @@ import 'package:ai_forma/core/material.dart';
 import 'package:flutter_devlog/flutter_devlog.dart';
 import 'package:get/get.dart';
 
+/// Configure RevenueCat before the app starts. A stored user is passed as
+/// the app user id so no anonymous RevenueCat user is created. Any failure
+/// leaves billing unconfigured: the subscription screen then says
+/// subscriptions are unavailable, and nothing else is affected.
+Future<void> _configureBilling() async {
+  final gateway = RevenueCatBillingGateway();
+  String? appUserId;
+  try {
+    final key = resolveRevenueCatKey(
+      fromEnvironment: revenueCatKeyFromEnvironment,
+      isAndroid: Platform.isAndroid,
+    );
+    appUserId = (await AuthStorage.getUser())?.id.toString();
+    await gateway.configure(key, appUserId: appUserId);
+  } catch (error, stack) {
+    if (Firebase.apps.isNotEmpty) {
+      FirebaseCrashlytics.instance.recordError(error, stack, reason: 'billing configure');
+    }
+  }
+  Get.put<BillingGateway>(gateway, permanent: true);
+  InitialBinding.billingAppUserId = gateway.isConfigured ? appUserId : null;
+}
+
 void main() async {
   runZonedGuarded(
     () async {
@@ -30,6 +57,8 @@ void main() async {
       );
 
       _setupErrorHandlers();
+
+      await _configureBilling();
 
       // Initialize core persistent dependencies
       InitialBinding.init();

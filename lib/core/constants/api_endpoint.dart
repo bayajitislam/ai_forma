@@ -36,6 +36,10 @@ class ApiEndpoint {
   static const String symmetryInsight = '/api/insights/symmetry/';
   static const String consistencyInsight = '/api/insights/consistency/';
 
+  //billing
+  static const String billingStatus = '/api/billing/status/';
+  static const String billingSync = '/api/billing/sync/';
+
   //bug reports
   static const String bugReports = '/api/bug-reports/';
 

@@ -4,5 +4,4 @@ abstract final class ShellStrings {
   static const String navInsights = 'Insights';
   static const String navTimeline = 'Timeline';
   static const String navProfile = 'Profile';
-  static const String comingSoon = 'Coming soon';
 }

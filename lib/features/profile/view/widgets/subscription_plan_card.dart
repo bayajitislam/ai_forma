@@ -6,10 +6,14 @@ class SubscriptionPlanCard extends StatelessWidget {
   final bool isPremium;
   final List<String> features;
 
+  /// Replaces the default subtitle, e.g. the plan and renewal date.
+  final String? subtitle;
+
   const SubscriptionPlanCard({
     super.key,
     required this.isPremium,
     required this.features,
+    this.subtitle,
   });
 
   @override
@@ -86,9 +90,10 @@ class SubscriptionPlanCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            isPremium
-                ? ProfileStrings.premiumSubtitle
-                : ProfileStrings.freeSubtitle,
+            subtitle ??
+                (isPremium
+                    ? ProfileStrings.premiumAllFeatures
+                    : ProfileStrings.freeSubtitle),
             style: const TextStyle(
               fontFamily: 'Nunito',
               fontSize: 13,
