@@ -1,4 +1,3 @@
-import 'package:ai_forma/core/services/billing/billing_config.dart';
 import 'package:ai_forma/core/services/billing/billing_gateway.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
@@ -21,6 +20,9 @@ class RevenueCatBillingGateway implements BillingGateway {
 
   @override
   Future<bool> isAnonymous() => Purchases.isAnonymous;
+
+  @override
+  Future<String?> appUserId() => Purchases.appUserID;
 
   @override
   Future<void> logIn(String appUserId) async {
@@ -66,11 +68,11 @@ class RevenueCatBillingGateway implements BillingGateway {
     final package = _packages[plan.id];
     if (package == null) return PurchaseStatus.failed;
     try {
-      final result = await Purchases.purchase(PurchaseParams.package(package));
-      final active = result.customerInfo.entitlements.active;
-      return active.containsKey(kEntitlementId)
-          ? PurchaseStatus.success
-          : PurchaseStatus.failed;
+      // The store charged the user. Whether that unlocks Premium is the
+      // backend's call, so never report a completed purchase as failed (e.g.
+      // a product not yet attached to the entitlement in RevenueCat).
+      await Purchases.purchase(PurchaseParams.package(package));
+      return PurchaseStatus.success;
     } on PlatformException catch (e) {
       return switch (PurchasesErrorHelper.getErrorCode(e)) {
         PurchasesErrorCode.purchaseCancelledError => PurchaseStatus.cancelled,
@@ -84,9 +86,12 @@ class RevenueCatBillingGateway implements BillingGateway {
   Future<RestoreStatus> restore() async {
     try {
       final info = await Purchases.restorePurchases();
-      return info.entitlements.active.containsKey(kEntitlementId)
-          ? RestoreStatus.entitled
-          : RestoreStatus.notEntitled;
+      // Anything active goes to the backend to confirm, not only the exact
+      // entitlement key.
+      final hasActive =
+          info.entitlements.active.isNotEmpty ||
+          info.activeSubscriptions.isNotEmpty;
+      return hasActive ? RestoreStatus.entitled : RestoreStatus.notEntitled;
     } on PlatformException {
       return RestoreStatus.failed;
     }

@@ -35,6 +35,9 @@ abstract class BillingGateway {
 
   Future<bool> isAnonymous();
 
+  /// The store SDK's current app user id (an anonymous id before logIn).
+  Future<String?> appUserId();
+
   Future<void> logIn(String appUserId);
 
   Future<void> logOut();

@@ -45,8 +45,9 @@ class BillingService extends GetxService with WidgetsBindingObserver {
       if (user != null) {
         final id = user.id.toString();
         if (id == _identifiedAs) return;
-        _identifiedAs = id;
         await gateway.logIn(id);
+        // Set only on success, so a failed logIn is retried next time.
+        _identifiedAs = id;
       } else {
         _identifiedAs = null;
         // Logging out an anonymous RevenueCat user throws.

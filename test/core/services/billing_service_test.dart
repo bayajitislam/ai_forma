@@ -99,6 +99,17 @@ void main() {
     expect(gateway.calls, contains('logIn 42'));
   });
 
+  test('failed logIn is retried on the next user update', () async {
+    gateway.logInError = Exception('network');
+    build();
+    users.currentUser.value = _user(42);
+    await pumpEventQueue();
+    gateway.logInError = null;
+    users.currentUser.value = _user(42);
+    await pumpEventQueue();
+    expect(gateway.calls.where((c) => c == 'logIn 42').length, 2);
+  });
+
   test('resume refresh throttled to once a minute', () async {
     final service = build();
     users.currentUser.value = _user(42);

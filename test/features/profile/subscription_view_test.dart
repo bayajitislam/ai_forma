@@ -4,6 +4,7 @@ import 'package:ai_forma/features/auth/models/login_model.dart';
 import 'package:ai_forma/features/profile/controllers/subscription_controller.dart';
 import 'package:ai_forma/features/profile/models/billing_status_model.dart';
 import 'package:ai_forma/features/profile/view/pages/subscription_view.dart';
+import 'package:ai_forma/features/profile/view/widgets/subscription_plan_option.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
@@ -65,6 +66,25 @@ void main() {
     expect(find.text('Terms of Service'), findsOneWidget);
     expect(find.text('Privacy Policy'), findsOneWidget);
     expect(find.text('Manage subscription'), findsNothing);
+  });
+
+  testWidgets('tapping a plan shows it as selected', (tester) async {
+    users.currentUser.value = user(paid: false);
+    await pumpView(tester);
+
+    bool shownSelected(String id) => tester
+        .widget<SubscriptionPlanOption>(
+          find.byWidgetPredicate(
+            (w) => w is SubscriptionPlanOption && w.plan.id == id,
+          ),
+        )
+        .selected;
+
+    expect(shownSelected(annualPlan.id), isTrue);
+    await tester.tap(find.textContaining(r'A$29.99'));
+    await tester.pump();
+    expect(shownSelected(monthlyPlan.id), isTrue);
+    expect(shownSelected(annualPlan.id), isFalse);
   });
 
   testWidgets('no tester or coming soon text', (tester) async {

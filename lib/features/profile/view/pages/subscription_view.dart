@@ -71,7 +71,9 @@ class _PremiumBody extends StatelessWidget {
   const _PremiumBody({required this.controller});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Obx(() => _build(context));
+
+  Widget _build(BuildContext context) {
     final url = controller.managementUrl.value;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -136,7 +138,9 @@ class _FreeBody extends StatelessWidget {
   const _FreeBody({required this.controller});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Obx(() => _build(context));
+
+  Widget _build(BuildContext context) {
     final plans = controller.plans;
     final selected = controller.selected.value;
     final busy = controller.busy.value;

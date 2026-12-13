@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ai_forma/core/failure/failure.dart';
 import 'package:ai_forma/core/services/billing/billing_gateway.dart';
 import 'package:ai_forma/core/widgets/app_snackbar.dart';
@@ -20,19 +22,23 @@ class SubscriptionController extends GetxController {
     this._gateway,
     this._repo,
     this._users, {
+    DateTime Function()? now,
     Future<void> Function(Duration)? wait,
     void Function(String message)? notify,
     void Function()? close,
-  }) : _wait = wait ?? Future.delayed,
+  }) : _now = now ?? DateTime.now,
+       _wait = wait ?? Future.delayed,
        _notify = notify ?? AppSnackbar.showInfo,
        _close = close ?? Get.back;
 
   static const Duration pollInterval = Duration(seconds: 2);
   static const int maxPolls = 10;
+  static const Duration confirmDeadline = Duration(seconds: 25);
 
   final BillingGateway _gateway;
   final BillingRepository _repo;
   final UserController _users;
+  final DateTime Function() _now;
   final Future<void> Function(Duration) _wait;
   final void Function(String) _notify;
   final void Function() _close;
@@ -58,6 +64,13 @@ class SubscriptionController extends GetxController {
     loading(true);
     final result = await _repo.getStatus();
     result.fold((_) {}, (value) => status.value = value);
+    // The profile drives the view; if the backend now says otherwise (e.g. a
+    // refresh failed after a purchase), refresh it so a paying user is never
+    // offered a second subscription.
+    final current = status.value;
+    if (current != null && current.entitled != isPremium) {
+      await _users.fetchProfile();
+    }
     await _loadPlans();
     try {
       managementUrl.value =
@@ -97,6 +110,10 @@ class SubscriptionController extends GetxController {
     if (busy.value || plan == null) return;
     busy(true);
     try {
+      if (!await _ensureStoreIdentity()) {
+        _notify(ProfileStrings.purchaseFailed);
+        return;
+      }
       switch (await _gateway.purchase(plan)) {
         case PurchaseStatus.cancelled:
           break;
@@ -116,6 +133,10 @@ class SubscriptionController extends GetxController {
     if (busy.value) return;
     busy(true);
     try {
+      if (!await _ensureStoreIdentity()) {
+        _notify(ProfileStrings.restoreFailed);
+        return;
+      }
       switch (await _gateway.restore()) {
         case RestoreStatus.notEntitled:
           _notify(ProfileStrings.noActiveSubscription);
@@ -129,29 +150,58 @@ class SubscriptionController extends GetxController {
     }
   }
 
+  /// Makes sure the store SDK is logged in as the signed-in user, so the
+  /// purchase is attributed to them and the backend can find it.
+  Future<bool> _ensureStoreIdentity() async {
+    final id = _users.currentUser.value?.id.toString();
+    if (id == null) return false;
+    try {
+      if (await _gateway.appUserId() != id) await _gateway.logIn(id);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// Sync, then poll status every [pollInterval] up to [maxPolls] times, then
-  /// sync once more. A failed call counts as "not confirmed yet".
+  /// sync once more, all within [confirmDeadline]. A failed or timed-out call
+  /// counts as "not confirmed yet".
   Future<BackendConfirmation> confirmWithBackend() async {
+    final deadline = _now().add(confirmDeadline);
     bool userGone() => _users.currentUser.value == null;
+    bool pastDeadline() => !_now().isBefore(deadline);
 
     if (userGone()) return BackendConfirmation.userGone;
-    if (await _isEntitled(_repo.sync)) return BackendConfirmation.entitled;
-    for (var i = 0; i < maxPolls; i++) {
+    if (await _isEntitled(_repo.sync, deadline)) {
+      return BackendConfirmation.entitled;
+    }
+    for (var i = 0; i < maxPolls && !pastDeadline(); i++) {
       await _wait(pollInterval);
       if (userGone()) return BackendConfirmation.userGone;
-      if (await _isEntitled(_repo.getStatus)) {
+      if (pastDeadline()) break;
+      if (await _isEntitled(_repo.getStatus, deadline)) {
         return BackendConfirmation.entitled;
       }
     }
     if (userGone()) return BackendConfirmation.userGone;
-    if (await _isEntitled(_repo.sync)) return BackendConfirmation.entitled;
+    if (!pastDeadline() && await _isEntitled(_repo.sync, deadline)) {
+      return BackendConfirmation.entitled;
+    }
     return BackendConfirmation.timedOut;
   }
 
   Future<bool> _isEntitled(
     Future<Either<Failure, BillingStatusModel>> Function() call,
+    DateTime deadline,
   ) async {
-    final result = await call();
+    final remaining = deadline.difference(_now());
+    if (remaining <= Duration.zero) return false;
+    final Either<Failure, BillingStatusModel> result;
+    try {
+      result = await call().timeout(remaining);
+    } on TimeoutException {
+      return false;
+    }
     return result.fold((_) => false, (value) {
       status.value = value;
       return value.entitled;

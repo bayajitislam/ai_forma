@@ -16,6 +16,9 @@ class FakeBillingGateway implements BillingGateway {
   RestoreStatus restoreResult = RestoreStatus.notEntitled;
   String? managementUrlResult;
   Object? logInError;
+
+  /// The SDK's current app user id; [logIn] sets it when it succeeds.
+  String? appUserIdValue;
   final List<String> calls = [];
 
   @override
@@ -34,7 +37,11 @@ class FakeBillingGateway implements BillingGateway {
   Future<void> logIn(String appUserId) async {
     calls.add('logIn $appUserId');
     if (logInError != null) throw logInError!;
+    appUserIdValue = appUserId;
   }
+
+  @override
+  Future<String?> appUserId() async => appUserIdValue;
 
   @override
   Future<void> logOut() async => calls.add('logOut');

@@ -26,12 +26,19 @@ void main() {
 
   int profileFetches() => dio.calls.where((c) => c == 'GET /api/auth/me/').length;
 
+  late DateTime clock;
+  late Duration waitAdvance;
+
   Future<SubscriptionController> build() async {
     final controller = SubscriptionController(
       gateway,
       repo,
       users,
-      wait: (d) async => waits.add(d),
+      now: () => clock,
+      wait: (d) async {
+        waits.add(d);
+        clock = clock.add(waitAdvance);
+      },
       notify: messages.add,
       close: () => closes++,
     );
@@ -57,6 +64,85 @@ void main() {
     waits = [];
     messages = [];
     closes = 0;
+    clock = DateTime(2026, 12, 19, 10);
+    waitAdvance = SubscriptionController.pollInterval;
+  });
+
+  group('identity and access', () {
+    test('purchase logs the store in as the signed-in user first', () async {
+      gateway.appUserIdValue = r'$RCAnonymousID:abc';
+      final c = await build();
+      await c.subscribe();
+      final calls = gateway.calls;
+      expect(calls, contains('logIn 7'));
+      expect(calls.indexOf('logIn 7'), lessThan(calls.indexOf(r'purchase $rc_annual')));
+    });
+
+    test('purchase is not started when the store login fails', () async {
+      gateway.appUserIdValue = r'$RCAnonymousID:abc';
+      gateway.logInError = Exception('network');
+      final c = await build();
+      await c.subscribe();
+      expect(gateway.calls.where((x) => x.startsWith('purchase')), isEmpty);
+      expect(messages, ['Purchase failed. Please try again.']);
+      expect(c.busy.value, isFalse);
+    });
+
+    test('restore is not started when the store login fails', () async {
+      gateway.logInError = Exception('network');
+      final c = await build();
+      await c.restore();
+      expect(gateway.calls, isNot(contains('restore')));
+      expect(messages, ["Couldn't restore purchases. Please try again."]);
+    });
+
+    test('no extra login when the store already has the user', () async {
+      gateway.appUserIdValue = '7';
+      final c = await build();
+      await c.subscribe();
+      expect(gateway.calls.where((x) => x.startsWith('logIn')), isEmpty);
+    });
+
+    test('backend entitled but profile not paid refreshes the profile on load', () async {
+      repo.statusResults.add(const Right(entitledStatus));
+      await build();
+      expect(profileFetches(), 1);
+    });
+
+    test('no profile refresh on load when backend and profile agree', () async {
+      await build();
+      expect(profileFetches(), 0);
+    });
+  });
+
+  group('confirmation time limit', () {
+    testWidgets('a stalled network still ends within the deadline', (tester) async {
+      repo.hang = true;
+      final c = SubscriptionController(
+        gateway,
+        repo,
+        users,
+        now: tester.binding.clock.now,
+        wait: (d) async => waits.add(d),
+        notify: messages.add,
+        close: () => closes++,
+      );
+      final done = c.confirmWithBackend();
+      BackendConfirmation? outcome;
+      done.then((v) => outcome = v);
+      await tester.pump(SubscriptionController.confirmDeadline);
+      await tester.pump(const Duration(seconds: 1));
+      expect(outcome, BackendConfirmation.timedOut);
+    });
+
+    test('slow polling stops at the overall deadline', () async {
+      waitAdvance = const Duration(seconds: 10);
+      final c = await build();
+      await c.subscribe();
+      expect(waits.length, lessThan(SubscriptionController.maxPolls));
+      expect(messages, ['Purchase complete. Premium will appear in a moment.']);
+      expect(closes, 1);
+    });
   });
 
   group('plans', () {
