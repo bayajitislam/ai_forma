@@ -94,6 +94,19 @@ abstract final class ProfileStrings {
   static const String featurePriorityProcessing = 'Priority AI Processing';
   static const String featureExportReports = 'Export Progress Reports';
 
+  // Subscription messages
+  static const String subscriptionsUnavailable =
+      'Subscriptions are not available right now';
+  static const String purchasePending =
+      "Purchase pending approval. Premium will unlock once it's approved.";
+  static const String purchaseFailed = 'Purchase failed. Please try again.';
+  static const String welcomeToPremium = 'Welcome to Premium';
+  static const String purchaseCompleteSoon =
+      'Purchase complete. Premium will appear in a moment.';
+  static const String noActiveSubscription = 'No active subscription found.';
+  static const String restoreFailed =
+      "Couldn't restore purchases. Please try again.";
+
   // Help & Support View
   static const String helpSupportTitle = 'Help & Support';
   static const String reportIssueSubtitle = 'Help us improve AiFORMA.';
