@@ -45,6 +45,9 @@ class SubscriptionController extends GetxController {
   final Rxn<BillingStatusModel> status = Rxn<BillingStatusModel>();
   final RxnString managementUrl = RxnString();
 
+  /// Access comes from the backend's `is_paid`, never from the store.
+  bool get isPremium => _users.currentUser.value?.isPaid ?? false;
+
   @override
   void onInit() {
     super.onInit();

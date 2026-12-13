@@ -71,28 +71,39 @@ abstract final class ProfileStrings {
   static const String aiformaFree = 'AiFORMA Free';
   static const String premiumActive = 'Premium Active';
   static const String freePlan = 'Free Plan';
-  static const String premiumSubtitle =
-      'Tester Access • All Features Unlocked';
+  static const String premiumAllFeatures = 'All features unlocked';
   static const String freeSubtitle =
       'Upgrade to unlock full AI Physique Analysis';
-  static const String upgradeToPremium = 'Upgrade to Premium';
-  static const String testerBannerPremium =
-      'You have full access to all AiFORMA features during tester preview. Enjoy testing and share your feedback!';
-  static const String testerBannerFree =
-      'In-app purchases are coming soon. If you are a tester, contact $testerContactEmail to activate premium.';
-  static const String testerContactEmail = 'founders@ai-forma.net';
-  static const String emailCopiedToastPrefix = 'Email copied: ';
-  static const String testerDialogTitlePremium = "You're on Premium!";
-  static const String testerDialogTitleFree = 'Tester Premium Access';
-  static const String testerDialogDescPremium =
-      'You are already premium! Enjoy testing all features and give us your feedback.';
-  static const String testerDialogDescFree =
-      'If you are a tester, contact admin to get premium in this email:';
+  static const String subscribe = 'Subscribe';
+  static const String restorePurchases = 'Restore purchases';
+  static const String manageSubscription = 'Manage subscription';
+  static const String bestValue = 'Best value';
+  static const String retry = 'Retry';
+  static const String termsOfService = 'Terms of Service';
+  static const String privacyPolicy = 'Privacy Policy';
+  static const String monthlyPlanName = 'Monthly';
+  static const String annualPlanName = 'Annual';
+  static const String perMonthSuffix = ' / month';
+  static const String perYearSuffix = ' / year';
+  static const String monthlyPlanLine = 'Monthly plan';
+  static const String annualPlanLine = 'Annual plan';
+  static const String renewsOnPrefix = 'Renews on ';
+  static const String accessUntilPrefix = 'Access until ';
+
+  /// Auto-renew disclosure (App Store guideline 3.1.2).
+  static String autoRenewDisclosure({required bool isIOS}) {
+    final account = isIOS ? 'Apple ID' : 'Google Play account';
+    final store = isIOS ? 'App Store' : 'Google Play';
+    return 'Payment is charged to your $account at confirmation. '
+        'The subscription renews automatically at the same price for the same '
+        'period unless cancelled at least 24 hours before the end of the '
+        'current period. Manage or cancel any time in your $store account '
+        'settings.';
+  }
+
   static const String featureUnlimitedScans = 'Unlimited AI Body Scans';
   static const String featurePhysiqueAnalysis = 'Advanced AI Physique Analysis';
   static const String featureScanComparisons = 'Unlimited Scan Comparisons';
-  static const String featurePriorityProcessing = 'Priority AI Processing';
-  static const String featureExportReports = 'Export Progress Reports';
 
   // Subscription messages
   static const String subscriptionsUnavailable =

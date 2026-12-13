@@ -1,7 +1,8 @@
 import 'package:ai_forma/core/material.dart';
 import 'package:ai_forma/core/common/app_dialog.dart';
 import 'package:ai_forma/features/dashboard/constants/dashboard_strings.dart';
-import 'package:ai_forma/features/profile/view/pages/subscription_view.dart';
+import 'package:ai_forma/routes/routes_name.dart';
+import 'package:get/get.dart';
 
 abstract final class DashboardDialogs {
   /// Show dialog prompting user to upgrade to premium for weekly scan & analysis
@@ -16,11 +17,7 @@ abstract final class DashboardDialogs {
         cancelText: DashboardStrings.cancel,
         onConfirm: () {
           Navigator.pop(ctx);
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => const SubscriptionView(),
-            ),
-          );
+          Get.toNamed(RoutesName.subscription);
         },
         onCancel: () => Navigator.pop(ctx),
       ),
